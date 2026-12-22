@@ -1,0 +1,9 @@
+
+node_modules/
+playwright-report/
+test-results/
+junit.xml
+tests-list.txt
+.env
+.env.*
+playwright/.auth/
