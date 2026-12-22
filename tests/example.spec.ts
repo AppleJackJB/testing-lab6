@@ -14,10 +14,12 @@ test.beforeEach(async ({ request }) => {
     },
   });
 
-  expect(
-    loginResponse.ok(),
-    'Не удалось войти через API для подготовки тестовых данных'
-  ).toBeTruthy();
+  if (!loginResponse.ok()) {
+    const errorBody = await loginResponse.text();
+    throw new Error(
+      `Ошибка API авторизации: статус ${loginResponse.status()}, ответ: ${errorBody}`
+    );
+  }
 
   const loginData = await loginResponse.json();
   const token = loginData.access_token;
