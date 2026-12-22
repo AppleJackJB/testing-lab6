@@ -135,7 +135,7 @@ test('T02 — Поиск настольной лампы и проверка ц�
   await expect(page.getByText('Настольная лампа')).toBeVisible();
   await page.getByText('Настольная лампа').click();
 
-  await expect(page.getByText('1 001,00 ₽')).toBeVisible();
+  await expect(page.getByText('1 000,00 ₽')).toBeVisible();
 });
 
 // T03. Удаление промокода — вариант 8.
